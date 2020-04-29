@@ -51,13 +51,13 @@ An AWS account.
 ### Step 2: Creating the tables
 1. user table schema 
 `
-CREATE TABLE \`users\` (
-  \`Id\` varchar(100) NOT NULL,
-  \`ThemeId\` int(11) DEFAULT NULL,
-  \`LineThrough\` tinyint(1) DEFAULT NULL,
-  \`Opacity\` tinyint(1) DEFAULT NULL,
-  \`themeName\` varchar(100) DEFAULT NULL,
-  PRIMARY KEY (\`Id\`)
+CREATE TABLE 'users' (
+  'Id' varchar(100) NOT NULL,
+  'ThemeId' int(11) DEFAULT NULL,
+  'LineThrough' tinyint(1) DEFAULT NULL,
+  'Opacity' tinyint(1) DEFAULT NULL,
+  'themeName' varchar(100) DEFAULT NULL,
+  PRIMARY KEY ('Id')
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Table for users account config data'
 `
 
