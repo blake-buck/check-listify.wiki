@@ -31,3 +31,18 @@ An AWS account.
 14.  Click "Create App Client"
 
 15.  In the sidebar, click "Review". Double check that everything looks correct, then click "Create Pool"
+
+## Setting up AWS RDS
+1. Navigate to RDS console
+
+2. Click "Create Database"
+
+3. Under "Engine Options", choose "MySQL"
+
+4. Ensure that the MySQL version is "5.7.22" -- at the time of writing this, the mysql npm package had trouble working with higher versions of MySQL
+
+5. In the options below, choose whatever best suits your needs. My hosted version of check-listify currently uses the free tier template.
+
+6. Ensure that your DB instance identifier is named properly, and that the "Master Username" and "Master Password" inputs are filled out.
+
+7. Click "Create Database"
