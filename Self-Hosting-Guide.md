@@ -103,3 +103,25 @@ AWS_RDS_USER={the master user you created for the RDS db}
 AWS_RDS_PASSWORD={the master password you created for the RDS db}
 AWS_RDS_DATABASE={the name of your database}
 `
+
+11. create a file called "jwks.json"
+
+12. In a seperate browser tab, navigate to the following url https://cognito-idp.{your AWS region}.amazonaws.com/{your cognito user pool id}/.well-known/jwks.json
+
+13. WARNING: POOR PRACTICE AHEAD! In all honesty, I used trial and error to determine which one of the keys at the above URL worked -- copy and paste one of the keys given into the "jwks.json" file -- if your JWTs fail to verify on any of the api routes with the "hasValidJwt" middleware, try the other key given at the URL in step 12.
+
+14. Run "node index.js" to ensure that everything is working. Barring any errors, stop the server and run "forever start index.js"
+
+### Step 3: Setting up the reverse proxy
+1. Edit the file '/opt/bitnami/apache2/conf/bitnami/bitnami.conf' with nano
+
+2. Add the following code under the XML '<VirtualHost _default_:80> and '<VirtualHost _default_:443>'
+`
+ProxyPass / http://localhost:{whatever port your express server is running on}/
+ProxyPassReverse / http:localhost:{whatever port your express server is running on}/
+`
+
+3. Run the command 'sudo /opt/bitnami/ctlscript.sh restart apache'
+
+### Step 4: Setting up HTTPS 
+After getting all your DNS setup sorted out, look at the following the guides to get your app setup with HTTPS. [Basic Guide](https://docs.bitnami.com/aws/faq/administration/generate-configure-certificate-letsencrypt/). [Advanced Guide](https://docs.bitnami.com/aws/how-to/understand-bncert/)
