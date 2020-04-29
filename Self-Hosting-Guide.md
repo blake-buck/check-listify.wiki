@@ -61,6 +61,44 @@ CREATE TABLE 'users' (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Table for users account config data'
 `
 
+2. checklist schema
+`
+CREATE TABLE 'checklists' (
+  'Id' int(11) NOT NULL AUTO_INCREMENT,
+  'UserId' varchar(100) DEFAULT NULL,
+  'Title' varchar(200) DEFAULT NULL,
+  'Pinned' tinyint(1) DEFAULT NULL,
+  PRIMARY KEY ('Id'),
+  KEY 'UserId' ('UserId'),
+  CONSTRAINT 'checklists_ibfk_1' FOREIGN KEY ('UserId') REFERENCES 'users' ('Id')
+) ENGINE=InnoDB AUTO_INCREMENT=232 DEFAULT CHARSET=latin1
+`
+
+3. checklist_items schema
+`
+CREATE TABLE 'checklist_items' (
+  'Id' int(11) NOT NULL AUTO_INCREMENT,
+  'UserId' varchar(100) DEFAULT NULL,
+  'Name' varchar(350) DEFAULT NULL,
+  'Checked' tinyint(1) DEFAULT NULL,
+  'ChecklistId' int(11) DEFAULT NULL,
+  PRIMARY KEY ('Id'),
+  KEY 'UserId' ('UserId'),
+  KEY 'ChecklistId' ('ChecklistId'),
+  CONSTRAINT 'checklist_items_ibfk_1' FOREIGN KEY ('ChecklistId') REFERENCES 'checklists' ('Id') ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=301 DEFAULT CHARSET=latin1
+`
+
+4. error schema
+`
+CREATE TABLE 'errors' (
+  'Id' int(11) NOT NULL AUTO_INCREMENT,
+  'Ip' varchar(100) DEFAULT NULL,
+  'Message' text,
+  PRIMARY KEY ('Id')
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=latin1
+`
+
 ## Hosting on AWS Lightsail 
 ### Step 1: Creating the instance
 1. Navigate to the AWS Lightsail console
