@@ -33,6 +33,7 @@ An AWS account.
 15.  In the sidebar, click "Review". Double check that everything looks correct, then click "Create Pool"
 
 ## Setting up AWS RDS
+### Step 1: Spinning up the database
 1. Navigate to RDS console
 
 2. Click "Create Database"
@@ -46,6 +47,9 @@ An AWS account.
 6. Ensure that your DB instance identifier is named properly, and that the "Master Username" and "Master Password" inputs are filled out.
 
 7. Click "Create Database"
+
+### Step 2: Creating the tables
+WIP
 
 ## Hosting on AWS Lightsail 
 ### Step 1: Creating the instance
@@ -62,3 +66,40 @@ An AWS account.
 6. Under the "Networking" tab in the AWS console, click "Create static IP"
 
 7. Select your recently created instance, name the IP something recognizable, then click "Create"
+
+### Step 2: Setting up the application
+1. From the AWS lightsail console, SSH into your instance
+
+2. Cd into the "stack" directory, then mkdir "apps", then cd into the "apps" directory
+
+3. Clone the repository (if you keep getting an error along the lines of "permission denied", prefix your command with "sudo")
+
+4. Cd into '/check-listify/client', then run "npm install"
+
+5. Create a .env file, then edit it using nano
+
+6. Inside the .env file, add the following code
+`VUE_APP_ENVIRONMENT={your environment, probably prod}`
+
+7. Edit the file '/src/utils/getBaseUrl.js' using nano, changing the returned URLs to whatever URL your app is using (Note: in the future, the url will likely be pulled directly out of the .env file instead of hardcoded here)
+
+8. Run "npm build"
+
+9. Cd into '/check-listify/server', then run "npm install"
+
+10. Create a .env file, then edit it using nano. Add the the following code
+`
+PORT={the port you want to the server to run on}
+AWS_SECRET_ACCESS_KEY={pull this from the security credentials page of your AWS account}
+AWS_ACCESS_KEY_ID={pull this from the security credentials page of your AWS account}
+AWS_REGION={whatever region your cognito user pool is operating out of}
+AWS_CLIENT_ID={pull this from your cognito user pool, under the "app clients" tab}
+AWS_COGNITO_SECRET_HASH={pull this from your cognito user pool, under the "app clients" tab. the field you're looking for is "App Client Secret".}
+AWS_USER_POOL_ID={pull this from your cognito user pool}
+SERVER_NAME={whatever you named your cognito server}
+AWS_RDS_HOST={pull this from your AWS RDS console}
+AWS_RDS_PORT={pull this from your AWS RDS console}
+AWS_RDS_USER={the master user you created for the RDS db}
+AWS_RDS_PASSWORD={the master password you created for the RDS db}
+AWS_RDS_DATABASE={the name of your database}
+`
