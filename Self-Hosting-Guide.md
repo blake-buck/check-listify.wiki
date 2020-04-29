@@ -46,3 +46,19 @@ An AWS account.
 6. Ensure that your DB instance identifier is named properly, and that the "Master Username" and "Master Password" inputs are filled out.
 
 7. Click "Create Database"
+
+## Hosting on AWS Lightsail 
+### Step 1: Creating the instance
+1. Navigate to the AWS Lightsail console
+
+2. Click "Create Instance"
+
+3. Under "Select a platform", click "Linux/Unix"
+
+4. Under "Select a blueprint", click "Apps + OS" then "Node.js"
+
+5. Name your instance something recognizable, then click "Create instance"
+
+6. Under the "Networking" tab in the AWS console, click "Create static IP"
+
+7. Select your recently created instance, name the IP something recognizable, then click "Create"
