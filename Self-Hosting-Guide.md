@@ -156,7 +156,7 @@ AWS_RDS_DATABASE={the name of your database}
 
 12. In a seperate browser tab, navigate to the following url https://cognito-idp.{your AWS region}.amazonaws.com/{your cognito user pool id}/.well-known/jwks.json
 
-13. WARNING: POOR PRACTICE AHEAD! In all honesty, I used trial and error to determine which one of the keys at the above URL worked -- copy and paste one of the keys given into the "jwks.json" file -- if your JWTs fail to verify on any of the api routes with the "hasValidJwt" middleware, try the other key given at the URL in step 12.
+13. Copy and paste the keys from the above url into jwks.json.
 
 14. Run "node index.js" to ensure that everything is working. Barring any errors, stop the server and run "forever start index.js"
 
